@@ -97,7 +97,7 @@ applyRequestAuthentication creds methods uri now body =
       claims <- makeClaims <$> makeJti
       res <- JWT.runJOSE $ do
         alg <- JWK.bestJWSAlg key
-        JWT.signClaims key (JWT.newJWSHeader ((), alg)) claims
+        JWT.signClaims key (JWT.newJWSHeaderProtected alg) claims
       case res of
         Left (_ :: JOSE.Error) -> pure Nothing
         Right jwt -> pure . Just $ HTTP.urlEncodedBody

@@ -213,7 +213,7 @@ testTokenExchange = do
     makeRequest_ time disco key claims keyset browser = do
       claims' <- JWT.runJOSE
         (do algo <- JWT.bestJWSAlg key
-            JWT.signClaims key (JWT.newJWSHeader ((), algo)) claims)
+            JWT.signClaims key (JWT.newJWSHeaderProtected algo) claims)
         >>= \case
           Left (e :: JWT.JWTError) -> fail (show e)
           Right a -> pure a
